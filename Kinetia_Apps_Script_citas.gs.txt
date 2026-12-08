@@ -1,0 +1,12 @@
+// Pegar en Google Sheets: Extensiones > Apps Script. Luego Implementar > Nueva implementación > Aplicación web
+// (Ejecutar como: Yo · Quién tiene acceso: Cualquier usuario). Copie la URL en CONFIG.appsScriptUrl de la página.
+const COLUMNAS = ["Marca de tiempo","Tipo","Nombre","Teléfono","Correo","Servicio","Fecha","Hora","Mensaje","Consentimiento","Procesada"];
+
+function doPost(e) {
+  const hoja = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (hoja.getLastRow() === 0) hoja.appendRow(COLUMNAS);
+  const d = JSON.parse(e.postData.contents);
+  hoja.appendRow([new Date(), d.tipo||"", d.nombre||"", d.telefono||"", d.correo||"",
+                  d.servicio||"", d.fecha||"", d.hora||"", d.mensaje||"", d.consent||"", "No"]);
+  return ContentService.createTextOutput("ok");
+}
